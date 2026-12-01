@@ -26,11 +26,11 @@ collections:
     sortable_fields: ["name", "category", "order"]
     fields:
       - { label: Product name, name: name, widget: string }
-      - label: Amazon ASIN
-        name: asin
-        widget: string
-        hint: "The 10-character code in the Amazon URL after /dp/ (example: B08N5WRWNW)."
-        pattern: ["^[A-Z0-9]{10}$", "The ASIN is exactly 10 capital letters or numbers."]
+      # - label: Amazon ASIN
+      #   name: asin
+      #   widget: string
+      #   hint: "The 10-character code in the Amazon URL after /dp/ (example: B08N5WRWNW)."
+      #   pattern: ["^[A-Z0-9]{10}$", "The ASIN is exactly 10 capital letters or numbers."]
       - label: Amazon Affiliate URL
         name: affiliateUrl
         widget: string

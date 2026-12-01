@@ -34,7 +34,7 @@ collections:
       - label: Amazon Affiliate URL
         name: affiliateUrl
         widget: string
-        required: false
+        required: true
         hint: "Paste your full Amazon Associates affiliate link generated using SiteStripe."
       - label: Category
         name: category

@@ -1,4 +1,3 @@
-
 <script setup>
 import { computed } from "vue";
 
@@ -9,27 +8,19 @@ const props = defineProps({
   amazonDomain: { type: String, required: true },
 });
 
-// Use the manually saved affiliate URL if available.
-// Otherwise, generate the link automatically.
-const url = computed(() => {
-  const affiliateUrl = props.product.affiliateUrl?.trim();
-
-  if (affiliateUrl) {
-    return affiliateUrl;
-  }
-
-  return `https://${props.amazonDomain}/dp/${encodeURIComponent(
-    props.product.asin
-  )}/?tag=${encodeURIComponent(props.associateTag)}`;
-});
-
+// const url = computed(
+//   () =>
+//     `https://${props.amazonDomain}/dp/${encodeURIComponent(
+//       props.product.asin
+//     )}/?tag=${encodeURIComponent(props.associateTag)}`
+// );
+const url = computed(() => props.product.affiliateUrl);
 const meta = computed(() =>
   props.product.pick
     ? `Editor's pick · ${props.product.category}`
     : props.product.category
 );
 </script>
-
 
 <template>
   <li class="product" :class="{ 'is-pick': product.pick }">
@@ -55,7 +46,7 @@ const meta = computed(() =>
     </div>
 
     <!-- "sponsored" tells search engines this is an affiliate link -->
-    <div class="buy-box">
+    <div class="buy-box" v-if="url" aria-label="Affiliate link to Amazon" rel="sponsored">
       <p class="prime-note">Ships with free returns on eligible orders</p>
       <a
         class="buy"
